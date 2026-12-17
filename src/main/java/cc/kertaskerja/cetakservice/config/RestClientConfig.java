@@ -1,6 +1,5 @@
 package cc.kertaskerja.cetakservice.config;
 
-import cc.kertaskerja.cetakservice.client.perencanaan.PerencanaanProperties;
 import cc.kertaskerja.cetakservice.client.upload.UploadProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,12 +9,9 @@ import org.springframework.web.client.RestClient;
 public class RestClientConfig {
     @Bean
     public RestClient perencanaanRestClient(
-            RestClient.Builder builder,
-            PerencanaanProperties perencanaanProperties
+            RestClient.Builder builder
     ) {
-        return builder
-                .baseUrl(perencanaanProperties.url())
-                .build();
+        return builder.build();
     }
 
     @Bean

@@ -39,7 +39,17 @@ kertaskerja:
   allowed-hosts:
     - http://localhost:3000
   services:
-    perencanaan:
-      name: perencanaan
-      url: http://localhost:8080
+    upload:
+      name: upload
+      url: ${UPLOAD_SERVICE_URL}
       version: v1
+  tenants:
+    tenant-1:
+      perencanaan-url: http://perencanaan-service:8080
+      allowed-hosts:
+        - http://tenant-host-1:3000
+
+    tenant-2:
+      perencanaan-url: http://perencanaan-service-tenant-2:8080
+      allowed-hosts:
+        - http://tenant-host-2:3003

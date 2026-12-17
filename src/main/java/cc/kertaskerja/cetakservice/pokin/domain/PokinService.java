@@ -36,10 +36,10 @@ public class PokinService {
         this.treeBuilder = treeBuilder;
     }
 
-    public String cetakPokinPemda(Integer pokinId) {
+    public String cetakPokinPemda(String tenantId, Integer pokinId) {
 
         PokinPemdaCetakResponse response =
-                perencanaanClient.getPokinPemdaCetak(pokinId);
+                perencanaanClient.getPokinPemdaCetak(tenantId, pokinId);
 
         String version = response.version();
         String key = "pokin/pemda/%d/%s".formatted(pokinId, version);
@@ -63,9 +63,9 @@ public class PokinService {
                 );
     }
 
-    public String cetakPokinOpd(String kodeOpd, Integer tahun) {
+    public String cetakPokinOpd(String tenantId, String kodeOpd, Integer tahun) {
         PokinOpdCetakResponse response =
-                perencanaanClient.getPokinOpdCetak(kodeOpd, tahun);
+                perencanaanClient.getPokinOpdCetak(tenantId, kodeOpd, tahun);
 
         String version = response.version();
         String key = "pokin/opd/%s/%d/%s".formatted(kodeOpd, tahun, version);

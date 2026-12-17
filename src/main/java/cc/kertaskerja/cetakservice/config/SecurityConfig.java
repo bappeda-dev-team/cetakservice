@@ -32,7 +32,7 @@ public class SecurityConfig {
             KertaskerjaProperties kertaskerjaProperties) {
         CorsConfiguration config = new CorsConfiguration();
 
-        config.setAllowedOrigins(kertaskerjaProperties.allowedHosts());
+        config.setAllowedOrigins(kertaskerjaProperties.allAllowedHosts());
         config.setAllowedMethods(List.of(
                 "GET",
                 "POST",
