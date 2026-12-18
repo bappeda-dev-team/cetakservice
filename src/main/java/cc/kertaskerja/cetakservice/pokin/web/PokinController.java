@@ -29,9 +29,9 @@ public class PokinController {
             @RequestHeader("X-KK-Tenant-ID") String tenantId,
             @RequestBody @Valid CetakPokinPemdaRequest request) {
         log.info(
-                "Cetak pokin Pemda: tenant={}, tahun={}",
+                "Cetak pokin Pemda: tenant={}, pokinId={}",
                 tenantId,
-                request.tahun());
+                request.pokinId());
 
         String url = pokinService.cetakPokinPemda(tenantId, request.pokinId());
         return WebResponse.success(url);
